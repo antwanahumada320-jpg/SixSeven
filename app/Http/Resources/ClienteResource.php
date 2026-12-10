@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class ClienteResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'nombre' => $this->nombre,
+            'nit_o_cedula' => $this->nit_o_cedula,
+            'telefono' => $this->telefono,
+            'departamento' => $this->departamento,
+            'ciudad' => $this->ciudad,
+            'direccion' => $this->direccion,
+            'latitud' => $this->latitud !== null ? (float) $this->latitud : null,
+            'longitud' => $this->longitud !== null ? (float) $this->longitud : null,
+            'tiene_coordenadas' => $this->tieneCoordenadas(),
+        ];
+    }
+}
